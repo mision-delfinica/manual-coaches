@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual Oficial de Coaches - Constelación Avión®</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px 20px 0 0;
+            color: white;
+            margin: -20px -20px 40px -20px;
+        }
+
+        .logo {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .welcome-message {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b56 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .welcome-message h2 {
+            font-size: 2.2em;
+            margin-bottom: 15px;
+        }
+
+        .section {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #3498db;
+        }
+
+        .section h2 {
+            font-size: 2em;
+            margin-bottom: 20px;
+            color: #1e3c72;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: "✈️";
+            margin-right: 15px;
+            font-size: 0.8em;
+        }
+
+        .commission-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .commission-table th {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .commission-table td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        .commission-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .commission-table tr:hover {
+            background: #e3f2fd;
+            transform: scale(1.01);
+            transition: all 0.3s ease;
+        }
+
+        .highlight-row {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b56 100%) !important;
+            color: white;
+            font-weight: bold;
+        }
+
+        .highlight-row:hover {
+            background: linear-gradient(135deg, #ff6b56 0%, #ff9a56 100%) !important;
+        }
+
+        .income-example {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            color: white;
+        }
+
+        .income-example h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .growth-path {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .growth-step {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 3px solid transparent;
+        }
+
+        .growth-step:hover {
+            transform: translateY(-5px);
+            border-color: #3498db;
+        }
+
+        .growth-step h4 {
+            color: #1e3c72;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #ff9a56 0%, #ff6b56 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin: 0 auto 15px auto;
+        }
+
+        .success-metrics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid #3498db;
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 10px;
+        }
+
+        .final-message {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .final-message h2 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .header {
+                margin: -15px -15px 30px -15px;
+                padding: 20px 0;
+            }
+            
+            .logo {
+                font-size: 2em;
+            }
+            
+            .commission-table {
+                font-size: 0.9em;
+            }
+            
+            .commission-table th,
+            .commission-table td {
+                padding: 8px 5px;
+            }
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 15px;
+        }
+
+        .product-price {
+            font-size: 2em;
+            color: #27ae60;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">✈️ CONSTELACIÓN AVIÓN®</div>
+            <div class="subtitle">Manual Oficial de Coaches - Misión Delfínica 2025</div>
+        </div>
+
+        <div class="welcome-message">
+            <h2>🌟 Bienvenido a la Carrera de tu Vida</h2>
+            <p><strong>Querido Coach,</strong> Este manual es tu mapa de vuelo hacia la abundancia, la claridad y el propósito vivido en acción. No estás participando en un ajuste, estás entrando en la construcción de la tierra de tus sueños.</p>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Productos y Comisiones del Ecosistema</h2>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-title">🎯 Constelación Avión</div>
+                    <div class="product-price">$1,100</div>
+                    <p><strong>Máximo:</strong> 22 personas por grupo</p>
+                    <p><strong>Tu oportunidad:</strong> Puerta de entrada perfecta</p>
+                    <p style="color: #27ae60; font-weight: bold;">Tu comisión: 15% al 33% según tu nivel</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-title">💎 Sesiones Personales</div>
+                    <div class="product-price">$2,500 - $16,200</div>
+                    <p><strong>1 SP:</strong> $2,500</p>
+                    <p><strong>3 SP:</strong> $6,600 + 1 regalo = 4 SP</p>
+                    <p><strong>6 SP:</strong> $12,000 + 2 regalo = 8 SP</p>
+                    <p><strong>9 SP:</strong> $16,200 + 3 regalo = 12 SP</p>
+                    <p style="color: #27ae60; font-weight: bold;">Tu comisión: 15% al 33% según tu nivel</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-title">🏋️ Gym del Ego</div>
+                    <div class="product-price">$999 - $1,440</div>
+                    <p><strong>Primeros 10 días:</strong> $999</p>
+                    <p><strong>Precio regular:</strong> $1,440</p>
+                    <p style="color: #27ae60; font-weight: bold;">Tu comisión: 15% al 33% según tu nivel</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-title">🎓 Certificación Coach</div>
+                    <div class="product-price">$3,300 - $3,700</div>
+                    <p><strong>Primeros 10 días:</strong> $3,300</p>
+                    <p><strong>Precio regular:</strong> $3,700</p>
+                    <p style="color: #27ae60; font-weight: bold;">Tu comisión: 15% al 33% según tu nivel</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💰 Escalas de Comisiones - En eventos de Constelación Avión P/ Enrolar individuales o grupos ($1,100)</h2>
+            
+            <table class="commission-table">
+                <thead>
+                    <tr>
+                        <th>Nivel Coach</th>
+                        <th>Nº Personas</th>
+                        <th>% Comisión</th>
+                        <th>Por Persona</th>
+                        <th>Rango de Ganancia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>👶 <strong>Coach Nuevo</strong></td>
+                        <td>1 a 7 personas</td>
+                        <td>15%</td>
+                        <td>$165</td>
+                        <td>$165 - $1,155</td>
+                    </tr>
+                    <tr>
+                        <td>🚀 <strong>Coach Intermedio</strong></td>
+                        <td>8 a 15 personas</td>
+                        <td>22%</td>
+                        <td>$242</td>
+                        <td>$1,936 - $3,630</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>💎 <strong>Coach Experto</strong></td>
+                        <td>16+ personas</td>
+                        <td>33%</td>
+                        <td>$363</td>
+                        <td>$5,808+</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="income-example">
+                <h3>🎯 El Poder del Crecimiento Ilimitado</h3>
+                <p><strong>A partir de 16 personas: $363 por cada persona que enroles</strong></p>
+                <p>20 personas = $7,260 | 25 personas = $9,075 | 30 personas = $10,890</p>
+                <p>¡Tu potencial no tiene límite! Entre más personas acompañes, más abundancia generas.</p>
+            </div>
+
+            <style>
+                .commission-visual {
+                    display: none;
+                }
+            </style>
+        </div>
+
+        <div class="section">
+            <h2>💎 Comisiones Sesiones Personales</h2>
+            
+            <table class="commission-table">
+                <thead>
+                    <tr>
+                        <th>Paquete</th>
+                        <th>Valor Total</th>
+                        <th>Sesiones Totales</th>
+                        <th>Comisión 15%</th>
+                        <th>Comisión 22%</th>
+                        <th>Comisión 33%</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 SP</td>
+                        <td>$2,500</td>
+                        <td>1 sesión</td>
+                        <td>$375</td>
+                        <td>$550</td>
+                        <td>$825</td>
+                    </tr>
+                    <tr>
+                        <td>3 SP</td>
+                        <td>$6,600</td>
+                        <td>4 sesiones (3+1 regalo)</td>
+                        <td>$990</td>
+                        <td>$1,452</td>
+                        <td>$2,178</td>
+                    </tr>
+                    <tr>
+                        <td>6 SP</td>
+                        <td>$12,000</td>
+                        <td>8 sesiones (6+2 regalo)</td>
+                        <td>$1,800</td>
+                        <td>$2,640</td>
+                        <td>$3,960</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>9 SP</td>
+                        <td>$16,200</td>
+                        <td>12 sesiones (9+3 regalo)</td>
+                        <td>$2,430</td>
+                        <td>$3,564</td>
+                        <td>$5,346</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>🏆 Tu Camino de Crecimiento Profesional</h2>
+            
+            <div class="growth-path">
+                <div class="growth-step">
+                    <div class="step-number">1</div>
+                    <h4>Coach Nuevo</h4>
+                    <p><strong>15% Comisión</strong></p>
+                    <p>Aprende el sistema, construye experiencia, primeras conversiones.</p>
+                </div>
+
+                <div class="growth-step">
+                    <div class="step-number">2</div>
+                    <h4>Coach Intermedio</h4>
+                    <p><strong>22% Comisión</strong></p>
+                    <p>8-15 personas por evento, dominas el proceso, ingresos consistentes.</p>
+                </div>
+
+                <div class="growth-step">
+                    <div class="step-number">3</div>
+                    <h4>Coach Experto</h4>
+                    <p><strong>33% Comisión</strong></p>
+                    <p>16-22 personas por evento, máxima rentabilidad, liderazgo reconocido.</p>
+                </div>
+
+                <div class="growth-step">
+                    <div class="step-number">4</div>
+                    <h4>Coach Graduado</h4>
+                    <p><strong>70% Ingresos Directos</strong></p>
+                    <p>Evolución dentro de Misión Delfínica, facilitas sesiones CA® con el respaldo de toda la plataforma creciente.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📋 Acuerdo de Colaboración Oficial</h2>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; color: white; margin: 20px 0;">
+                <h3 style="text-align: center; margin-bottom: 20px; font-size: 1.8em;">🌟 Consciencia Armónica Activa</h3>
+                <p style="text-align: center; font-size: 1.1em;">Este acuerdo establece un marco claro, consciente y estructurado para fluir en armonía, desarrollar el recomendar las herramientas de Misión Delfínica, expandir la consciencia planetaria y generar recursos para tu formación.</p>
+            </div>
+
+            <div class="product-grid">
+                <div class="product-card" style="border-left: 5px solid #27ae60;">
+                    <div class="product-title">🎯 Responsabilidad y Acompañamiento</div>
+                    <p>Los coaches buscan activamente clientes (amigos, grupos, empresas, escuelas) y actúan como <strong>enlace directo</strong> con Misión Delfínica, acompañando durante todo el proceso.</p>
+                </div>
+
+                <div class="product-card" style="border-left: 5px solid #e74c3c;">
+                    <div class="product-title">💰 Pago de Comisión</div>
+                    <p><strong>Solo se pagan comisiones con enlace directo y activo.</strong> Enviar contacto sin seguimiento = no comisión. Pago completo recibido + acompañamiento = comisión válida.</p>
+                </div>
+
+                <div class="product-card" style="border-left: 5px solid #9b59b6;">
+                    <div class="product-title">📚 Aprendizaje Continuo</div>
+                    <p>El proceso de recomendación y acompañamiento <strong>ES parte de tu formación</strong>, fortaleciendo habilidades y compromiso real.</p>
+                </div>
+
+                <div class="product-card" style="border-left: 5px solid #f39c12;">
+                    <div class="product-title">📊 Transparencia y Orden</div>
+                    <p>Comunicación clara, reportes semanales, registro de recomendaciones y comisiones. <strong>Beneficio mutuo garantizado.</strong></p>
+                </div>
+            </div>
+
+            <div style="background: #fff3cd; border: 1px solid #ffeaa7; border-radius: 10px; padding: 20px; margin: 20px 0;">
+                <h4 style="color: #856404; margin-bottom: 15px;">⚠️ REQUISITO INDISPENSABLE:</h4>
+                <p style="color: #856404; font-weight: bold;">Toda sesión o taller debe estar <strong>completamente liquidado</strong> para poder agendar y asegurar el lugar o cita. Los precios están en pesos mexicanos (MXN).</p>
+            </div>
+        </div>
+
+            <div class="section">
+            <h2>🏆 Ingresos Coach Graduado - 70% Directo</h2>
+            
+            <table class="commission-table">
+                <thead>
+                    <tr>
+                        <th>Paquete que Facilitas</th>
+                        <th>Precio al Cliente</th>
+                        <th>Tu Ingreso (70%)</th>
+                        <th>Misión Delfínica (30%)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 SP</td>
+                        <td>$2,500</td>
+                        <td>$1,750</td>
+                        <td>$750</td>
+                    </tr>
+                    <tr>
+                        <td>3 SP (4 sesiones totales)</td>
+                        <td>$6,600</td>
+                        <td>$4,620</td>
+                        <td>$1,980</td>
+                    </tr>
+                    <tr>
+                        <td>6 SP (8 sesiones totales)</td>
+                        <td>$12,000</td>
+                        <td>$8,400</td>
+                        <td>$3,600</td>
+                    </tr>
+                    <tr class="highlight-row">
+                        <td>9 SP (12 sesiones totales)</td>
+                        <td>$16,200</td>
+                        <td>$11,340</td>
+                        <td>$4,860</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="income-example">
+                <h3>🚀 Proyección Mensual Realista Coach Graduado</h3>
+                
+                <div style="text-align: center; margin: 25px 0; padding: 20px; background: rgba(255,255,255,0.2); border-radius: 15px;">
+                    <div style="font-size: 3.5em; font-weight: bold; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">$56,700</div>
+                    <div style="font-size: 1.3em; margin-top: 10px; color: rgba(255,255,255,0.9);">MENSUALES REALES</div>
+                </div>
+
+                <p style="font-size: 1.2em; text-align: center; margin-bottom: 20px;"><strong>🎯 Coach Graduado en Misión Delfínica</strong></p>
+                
+                <p><strong>Ejemplo Conservador:</strong> Solo 3 sesiones al día × 5 días a la semana = 60 sesiones mensuales</p>
+                <p><strong>En paquetes de 12 SP:</strong> 5 paquetes completos × $11,340 cada uno = $56,700</p>
+                
+                <p style="margin-top: 20px;"><strong>Beneficio adicional:</strong> Sigues ganando comisiones por eventos Avión, Gym del Ego, certificaciones y retiros empresariales que generes</p>
+                
+                <p style="font-style: italic; color: rgba(255,255,255,0.9); margin-top: 15px;">• <strong>Múltiples flujos de ingresos</strong> dentro de Misión Delfínica<br>
+                • <strong>Crecimiento conjunto:</strong> Más capacidad, misma familia, comunidad más fuerte</p>
+            </div>
+
+            <div style="background: #e8f5e8; border-left: 5px solid #4caf50; padding: 20px; border-radius: 0 10px 10px 0; margin: 20px 0;">
+                <h4 style="color: #2e7d32; margin-bottom: 15px;">💎 Ventajas del Coach Graduado:</h4>
+                <ul style="margin-left: 20px; color: #424242;">
+                    <li><strong>70% ingreso directo</strong> en sesiones personales (individual, grupo, empresa)</li>
+                    <li><strong>Sigue ganando comisión</strong> en eventos Constelación Avión®</li>
+                    <li><strong>Comisión por canalizar</strong> al Gym del Ego y certificaciones</li>
+                    <li><strong>Generar retiros</strong> empresariales o grupales</li>
+                    <li><strong>Acceso a entrenamientos</strong> y eventos de la plataforma creciente</li>
+                    <li><strong>Clientes de la plataforma</strong> asignados automáticamente</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎓 Tu Certificado Oficial Esperándote</h2>
+            
+            <div style="text-align: center; margin: 30px 0;">
+                <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBQYFBAYGBQYHBwYIChAKCgkJChQODwwQFxQYGBcUFhYaHSUfGhsjHBYWICwgIyYnKSopGR8tMC0oMCUoKSj/2wBDAQcHBwoIChMKChMoGhYaKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCj/wAARCAGQAswDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD3+iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/2Q==" alt="Certificado Coach Constelación Avión®" style="max-width: 100%; height: auto; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+            </div>
+            
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; border-radius: 15px; color: white; text-align: center; margin: 30px 0;">
+                <h3 style="font-size: 2em; margin-bottom: 15px;">🏆 Este Es Tu Destino</h3>
+                <p style="font-size: 1.2em; margin-bottom: 20px;">Imagínate recibiendo este certificado oficial que te acredita como <strong>Coach Certificado Constelación Avión®</strong></p>
+                <p style="font-size: 1.1em; opacity: 0.9;">• Reconocimiento profesional oficial<br>
+                • Autorización para facilitar sesiones individuales, grupales y empresariales<br>
+                • Respaldo de Kaily (Fundadora) y Carlos Arturo (Misión Delfínica)<br>
+                • Certificado profesional con validez y prestigio</p>
+            </div>
+
+            <div style="background: #fff3cd; border: 2px solid #ffeaa7; border-radius: 15px; padding: 25px; margin: 20px 0;">
+                <h4 style="color: #856404; margin-bottom: 15px; text-align: center;">✨ Tu Transformación Completa</h4>
+                <p style="color: #856404; text-align: center;">De Coach en formación → <strong>Coach Certificado Profesional</strong><br>
+                Con la autoridad y respaldo de Misión Delfínica para cambiar vidas</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📈 Certificación Coach - Inversión Consciente</h2>
+            
+            <table class="commission-table">
+                <thead>
+                    <tr>
+                        <th>Período de Pago</th>
+                        <th>Gym del Ego</th>
+                        <th>Certificación Coach</th>
+                        <th>Ahorro Consciente</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="highlight-row">
+                        <td>Primeros 10 días del mes</td>
+                        <td>$999 MXN</td>
+                        <td>$3,300 MXN</td>
+                        <td>Precio consciente</td>
+                    </tr>
+                    <tr>
+                        <td>Después del día 10</td>
+                        <td>$1,440 MXN</td>
+                        <td>$3,700 MXN</td>
+                        <td>Precio regular</td>
+                    </tr>
+                    <tr style="background: #f0f8ff;">
+                        <td><strong>Ahorro total</strong></td>
+                        <td><strong>$441 MXN</strong></td>
+                        <td><strong>$400 MXN</strong></td>
+                        <td><strong>Consciencia financiera</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="income-example">
+                <h3>💎 Consciencia Financiera</h3>
+                <p><strong>El dinero en el tablero siempre revela patrones de consciencia.</strong></p>
+                <p>El ahorro de $400 MXN es energía que liberas para tu crecimiento. ¿Tu tablero muestra abundancia o escasez? Este ahorro es parte de tu transformación.</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📋 Sistema Operativo para Coaches</h2>
+            
+            <div class="growth-path">
+                <div class="growth-step">
+                    <div class="step-number">1</div>
+                    <h4>Registro Inicial</h4>
+                    <p>Código de referido único asignado</p>
+                    <p>Acceso a materiales de formación</p>
+                </div>
+
+                <div class="growth-step">
+                    <div class="step-number">2</div>
+                    <h4>Acompañamiento Activo</h4>
+                    <p>Enlace directo con cada cliente</p>
+                    <p>Seguimiento durante todo el proceso</p>
+                </div>
+
+                <div class="growth-step">
+                    <div class="step-number">3</div>
+                    <h4>Reporte Semanal</h4>
+                    <p>Envío de comprobantes y tracking</p>
+                    <p>Confirmación de pagos recibidos</p>
+                </div>
+
+                <div class="growth-step">
+                    <div class="step-number">4</div>
+                    <h4>Pago de Comisiones</h4>
+                    <p>Solo comisiones de pagos confirmados</p>
+                    <p>Transferencia semanal programada</p>
+                </div>
+            </div>
+
+            <div style="background: #d1ecf1; border: 1px solid #bee5eb; border-radius: 10px; padding: 20px; margin: 20px 0;">
+                <h4 style="color: #0c5460; margin-bottom: 15px;">📱 Herramientas de Trabajo:</h4>
+                <ul style="color: #0c5460; margin-left: 20px;">
+                    <li><strong>Código de Referido Personal:</strong> Para tracking automático</li>
+                    <li><strong>Plantilla de Reporte Semanal:</strong> Formato estándar</li>
+                    <li><strong>Material de Apoyo:</strong> Presentaciones y scripts</li>
+                    <li><strong>Grupo de Coaches:</strong> Soporte y capacitación continua</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>💰 Ejemplos Reales de Ingresos por Mes</h2>
+            
+            <div class="success-metrics">
+                <div class="metric-card">
+                    <div class="metric-value">$1,155</div>
+                    <h4>Coach Nuevo</h4>
+                    <p>7 personas en Avión</p>
+                    <p>Nivel inicial</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">$3,630</div>
+                    <h4>Coach Intermedio</h4>
+                    <p>15 personas en Avión</p>
+                    <p>Crecimiento sostenido</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">$7,986</div>
+                    <h4>Coach Experto</h4>
+                    <p>22 personas en Avión</p>
+                    <p>Máximo potencial</p>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-value">$11,340</div>
+                    <h4>Coach Graduado</h4>
+                    <p>Facilitas 12 SP dentro de Misión Delfínica</p>
+                    <p>70% ingreso directo + comisiones adicionales</p>
+                </div>
+            </div>
+
+            <div class="income-example">
+                <h3>🚀 Proyección Mensual Realista Coach Graduado</h3>
+                <p><strong>Misión Delfínica te ofrece múltiples flujos de ingresos:</strong></p>
+                <p>• <strong>70% ingreso directo</strong> facilitando sesiones CA® con clientes de la plataforma</p>
+                <p>• <strong>Comisiones adicionales</strong> por eventos Avión, Gym del Ego, certificaciones y retiros</p>
+                <p>• <strong>Crecimiento conjunto:</strong> Más capacidad, misma familia, comunidad más fuerte</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🔄 Flujo Completo del Ecosistema</h2>
+            
+            <div style="background: white; padding: 30px; border-radius: 15px; border: 2px solid #3498db;">
+                <h3 style="text-align: center; color: #1e3c72; margin-bottom: 20px;">Viaje del Cliente Completo</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <h4 style="color: #1e3c72;">🎯 Avión $1,100</h4>
+                        <p>Revelación inicial</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <h4 style="color: #1e3c72;">💎 Sesiones</h4>
+                        <p>Profundización</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <h4 style="color: #1e3c72;">🏋️ Gym del Ego</h4>
+                        <p>Práctica continua</p>
+                    </div>
+                    <div style="text-align: center; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <h4 style="color: #1e3c72;">🎓 Certificación</h4>
+                        <p>Multiplicación</p>
+                    </div>
+                </div>
+                
+                <p style="text-align: center; font-weight: bold; color: #1e3c72;">Cada etapa alimenta la siguiente. Tu papel es acompañar conscientemente esta transformación.</p>
+            </div>
+        </div>
+
+        <div class="final-message">
+            <h2>🌟 Compromiso desde el Corazón</h2>
+            <p><strong>Este acuerdo se realiza con plena consciencia, honestidad y respeto, buscando el crecimiento conjunto y la expansión de las herramientas desde un lugar de colaboración auténtica.</strong></p>
+            <p>No estás vendiendo, estás <strong>acompañando transformaciones.</strong> No estás cobrando comisiones, estás <strong>recibiendo abundancia por servir conscientemente.</strong></p>
+            <p>Bienvenido a Misión Delfínica. Eres parte de la expansión de consciencia planetaria.</p>
+            
+            <div style="margin-top: 30px; padding: 20px; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                <h3>🐬 Contacto Directo:</h3>
+                <p><strong>Kaily (Fundadora):</strong> https://wa.me/523222913857</p>
+                <p><strong>Clave de Acceso:</strong> "Manual Coach Oficial - Misión Delfínica"</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
